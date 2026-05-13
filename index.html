@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kream N Krunch – क्रीम एन क्रंच</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5EDD8;
+    --dark: #1A1208;
+    --gold: #C9923A;
+    --rust: #9B3A10;
+    --blush: #E8C9A0;
+    --green: #2C4A2E;
+    --text-muted: #7A6A52;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    background: var(--dark);
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(201,146,58,0.18) 0%, transparent 65%),
+                radial-gradient(ellipse at 10% 80%, rgba(155,58,16,0.15) 0%, transparent 55%);
+    pointer-events: none;
+  }
+
+  .hero-grain {
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  /* NAV */
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 28px 60px;
+    position: relative;
+    z-index: 10;
+    border-bottom: 1px solid rgba(201,146,58,0.15);
+  }
+
+  .nav-logo {
+    display: flex; flex-direction: column; line-height: 1;
+  }
+  .nav-logo-en {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    color: var(--gold);
+    letter-spacing: 3px;
+  }
+  .nav-logo-hi {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    color: var(--blush);
+    letter-spacing: 2px;
+    opacity: 0.7;
+  }
+
+  .nav-links {
+    display: flex; gap: 36px; list-style: none;
+  }
+  .nav-links a {
+    color: var(--blush);
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    background: var(--gold);
+    color: var(--dark);
+    border: none;
+    padding: 11px 26px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .nav-cta:hover { background: var(--blush); transform: translateY(-1px); }
+
+  /* HERO CENTER */
+  .hero-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 60px;
+    position: relative;
+    z-index: 5;
+  }
+
+  .hero-tag {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.2s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(64px, 9vw, 130px);
+    font-weight: 900;
+    line-height: 0.92;
+    color: var(--cream);
+    margin-bottom: 12px;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.4s forwards;
+  }
+  .hero-title span { color: var(--gold); font-style: italic; }
+
+  .hero-title-hi {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(18px, 2.5vw, 28px);
+    color: var(--blush);
+    letter-spacing: 4px;
+    margin-bottom: 36px;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.55s forwards;
+  }
+
+  .hero-meta {
+    display: flex; gap: 32px; align-items: center; flex-wrap: wrap; justify-content: center;
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.7s forwards;
+  }
+
+  .meta-item {
+    display: flex; align-items: center; gap: 7px;
+    font-size: 13px; color: var(--blush); opacity: 0.85;
+  }
+  .meta-item svg { width: 16px; height: 16px; fill: var(--gold); flex-shrink: 0; }
+
+  .stars { display: flex; gap: 3px; }
+  .star { color: var(--gold); font-size: 15px; }
+
+  .hero-actions {
+    display: flex; gap: 16px; flex-wrap: wrap; justify-content: center;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.85s forwards;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--dark);
+    border: none;
+    padding: 15px 36px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--blush); transform: translateY(-2px); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--cream);
+    border: 1px solid rgba(245,237,216,0.3);
+    padding: 15px 36px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* HERO SCROLL INDICATOR */
+  .hero-scroll {
+    display: flex; justify-content: center; padding-bottom: 36px;
+    position: relative; z-index: 5;
+    opacity: 0; animation: fadeUp 1s ease 1.2s forwards;
+  }
+  .scroll-line {
+    width: 1px; height: 50px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: pulse 2s ease infinite;
+  }
+
+  /* ─── ABOUT STRIP ─── */
+  .strip {
+    background: var(--gold);
+    overflow: hidden;
+    padding: 14px 0;
+  }
+  .strip-inner {
+    display: flex; gap: 60px;
+    animation: marquee 18s linear infinite;
+    white-space: nowrap;
+  }
+  .strip-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 4px;
+    color: var(--dark);
+    flex-shrink: 0;
+  }
+
+  /* ─── INFO SECTION ─── */
+  .info-section {
+    background: var(--cream);
+    color: var(--dark);
+    padding: 90px 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .info-left { }
+  .section-eyebrow {
+    font-size: 11px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--rust); margin-bottom: 16px; font-weight: 500;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 4vw, 56px);
+    font-weight: 700;
+    line-height: 1.05;
+    color: var(--dark);
+    margin-bottom: 24px;
+  }
+  .section-title em { color: var(--rust); font-style: italic; }
+  .section-body {
+    font-size: 15px; line-height: 1.8; color: #4A3A28; max-width: 480px;
+  }
+
+  .info-cards {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+  }
+  .info-card {
+    background: var(--dark);
+    color: var(--cream);
+    padding: 28px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .info-card::before {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+    background: var(--gold);
+  }
+  .info-card-icon { font-size: 28px; margin-bottom: 12px; }
+  .info-card-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px; }
+  .info-card-value { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--cream); }
+
+  /* ─── MENU SECTION ─── */
+  .menu-section {
+    background: var(--dark);
+    padding: 100px 60px;
+  }
+  .menu-header {
+    text-align: center; margin-bottom: 70px;
+  }
+  .menu-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 5vw, 72px);
+    color: var(--cream);
+    font-weight: 900;
+  }
+  .menu-title span { color: var(--gold); font-style: italic; }
+
+  .menu-tabs {
+    display: flex; justify-content: center; gap: 4px;
+    margin-bottom: 52px; flex-wrap: wrap;
+  }
+  .tab-btn {
+    background: transparent;
+    border: 1px solid rgba(201,146,58,0.3);
+    color: var(--blush);
+    padding: 10px 22px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .tab-btn.active, .tab-btn:hover {
+    background: var(--gold); color: var(--dark); border-color: var(--gold);
+  }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1px;
+    background: rgba(201,146,58,0.15);
+  }
+
+  .menu-item {
+    background: var(--dark);
+    padding: 32px 28px;
+    transition: background 0.2s;
+    cursor: default;
+    display: none;
+  }
+  .menu-item.active { display: block; }
+  .menu-item:hover { background: #221A0C; }
+
+  .item-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
+  .item-name { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--cream); font-weight: 600; line-height: 1.2; }
+  .item-price { font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: var(--gold); letter-spacing: 1px; flex-shrink: 0; margin-left: 12px; }
+  .item-desc { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+  .item-badge {
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border: 1px solid;
+  }
+  .badge-veg { color: var(--green); border-color: var(--green); }
+  .badge-nonveg { color: var(--rust); border-color: var(--rust); }
+  .badge-popular { color: var(--gold); border-color: var(--gold); }
+
+  /* ─── HIGHLIGHTS ─── */
+  .highlights {
+    background: var(--rust);
+    padding: 90px 60px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background-color: rgba(201,146,58,0.2);
+  }
+  .highlight-card {
+    background: var(--dark);
+    padding: 52px 40px;
+    text-align: center;
+    transition: background 0.25s;
+  }
+  .highlight-card:hover { background: #1F1508; }
+  .highlight-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 72px;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .highlight-label {
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--blush);
+    opacity: 0.7;
+  }
+
+  /* ─── REVIEWS ─── */
+  .reviews-section {
+    background: #120D06;
+    padding: 100px 60px;
+  }
+  .reviews-header { text-align: center; margin-bottom: 60px; }
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .review-card {
+    background: var(--dark);
+    border: 1px solid rgba(201,146,58,0.12);
+    padding: 32px 28px;
+    position: relative;
+  }
+  .review-card::before {
+    content: '"';
+    font-family: 'Playfair Display', serif;
+    font-size: 80px;
+    color: var(--gold);
+    opacity: 0.15;
+    position: absolute;
+    top: 10px; right: 20px;
+    line-height: 1;
+  }
+  .review-stars { display: flex; gap: 3px; margin-bottom: 14px; }
+  .review-text { font-size: 14px; line-height: 1.8; color: var(--blush); margin-bottom: 20px; }
+  .review-author { font-size: 12px; letter-spacing: 1px; color: var(--text-muted); }
+  .review-author strong { color: var(--cream); display: block; margin-bottom: 2px; }
+
+  /* ─── LIVE MUSIC ─── */
+  .music-section {
+    background: var(--green);
+    padding: 80px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+  .music-left { }
+  .music-eyebrow { font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: rgba(245,237,216,0.6); margin-bottom: 12px; }
+  .music-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 54px);
+    color: var(--cream);
+    line-height: 1.1;
+  }
+  .music-title span { color: #8FBA94; font-style: italic; }
+  .music-detail { margin-top: 20px; font-size: 15px; color: rgba(245,237,216,0.75); line-height: 1.6; }
+  .music-badge {
+    background: rgba(245,237,216,0.12);
+    border: 1px solid rgba(245,237,216,0.2);
+    padding: 28px 40px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+  .music-days { font-family: 'Bebas Neue', sans-serif; font-size: 32px; letter-spacing: 3px; color: var(--cream); }
+  .music-time { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: rgba(245,237,216,0.6); margin-top: 4px; }
+
+  /* ─── VISIT / FOOTER ─── */
+  .visit-section {
+    background: var(--cream);
+    color: var(--dark);
+    padding: 90px 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .visit-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 4vw, 56px);
+    font-weight: 700;
+    margin-bottom: 32px;
+    line-height: 1.05;
+  }
+  .visit-title em { color: var(--rust); font-style: italic; }
+
+  .contact-item {
+    display: flex; gap: 14px; align-items: flex-start;
+    padding: 18px 0; border-bottom: 1px solid rgba(26,18,8,0.1);
+  }
+  .contact-item:last-child { border-bottom: none; }
+  .contact-icon { font-size: 20px; margin-top: 1px; flex-shrink: 0; }
+  .contact-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px; }
+  .contact-value { font-size: 15px; color: var(--dark); font-weight: 500; line-height: 1.5; }
+
+  .map-placeholder {
+    background: #E0D4BC;
+    height: 320px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .map-placeholder svg {
+    width: 100%; height: 100%;
+    position: absolute; inset: 0;
+  }
+  .map-pin-label {
+    position: relative; z-index: 2;
+    background: var(--dark);
+    color: var(--cream);
+    padding: 10px 18px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  footer {
+    background: var(--dark);
+    border-top: 1px solid rgba(201,146,58,0.2);
+    padding: 40px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: var(--gold); letter-spacing: 3px; }
+  .footer-copy { font-size: 12px; color: var(--text-muted); letter-spacing: 1px; }
+  .footer-links { display: flex; gap: 24px; }
+  .footer-links a { font-size: 12px; color: var(--text-muted); text-decoration: none; letter-spacing: 1px; text-transform: uppercase; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--gold); }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ─── OPEN/CLOSED BADGE ─── */
+  .open-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 14px;
+    background: rgba(44, 74, 46, 0.3);
+    border: 1px solid rgba(143, 186, 148, 0.4);
+    border-radius: 100px;
+    font-size: 12px; letter-spacing: 1px; text-transform: uppercase;
+    color: #8FBA94;
+  }
+  .open-dot { width: 7px; height: 7px; border-radius: 50%; background: #8FBA94; animation: pulse 1.5s ease infinite; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    nav { padding: 20px 24px; }
+    .nav-links { display: none; }
+    .hero-center { padding: 40px 24px; }
+    .info-section { grid-template-columns: 1fr; padding: 60px 24px; gap: 48px; }
+    .menu-section, .reviews-section { padding: 60px 24px; }
+    .highlights { grid-template-columns: 1fr; }
+    .highlight-card { padding: 40px 24px; }
+    .music-section { padding: 60px 24px; flex-direction: column; }
+    .visit-section { grid-template-columns: 1fr; padding: 60px 24px; gap: 40px; }
+    footer { padding: 30px 24px; flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── HERO ─── -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grain"></div>
+
+  <nav>
+    <div class="nav-logo">
+      <span class="nav-logo-en">Kream N Krunch</span>
+      <span class="nav-logo-hi">क्रीम एन क्रंच</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#visit">Visit</a></li>
+    </ul>
+    <a href="tel:+919130267073" class="nav-cta">Reserve · 091302 67073</a>
+  </nav>
+
+  <div class="hero-center">
+    <p class="hero-tag">Chhatrapati Sambhajinagar · Est. Lounge & Dining</p>
+
+    <h1 class="hero-title">Kream<br><span>N Krunch</span></h1>
+    <p class="hero-title-hi">क्रीम एन क्रंच</p>
+
+    <div class="hero-meta">
+      <div class="meta-item">
+        <div class="stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star" style="opacity:0.4">★</span>
+        </div>
+        <span>4.0 &nbsp;·&nbsp; 1,834 reviews</span>
+      </div>
+      <div class="meta-item">
+        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+        <span>Mahesh Nagar, Mondha</span>
+      </div>
+      <div class="meta-item">
+        <span>₹200 – ₹1,000 per person</span>
+      </div>
+      <div class="open-badge">
+        <span class="open-dot"></span>
+        Open · Closes 11 PM
+      </div>
+    </div>
+
+    <div class="hero-actions">
+      <a href="#menu" class="btn-primary">Explore Menu</a>
+      <a href="tel:+919130267073" class="btn-secondary">📞 Call Us</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ─── MARQUEE STRIP ─── -->
+<div class="strip">
+  <div class="strip-inner">
+    <span class="strip-text">Live Music Sat & Sun</span>
+    <span class="strip-text">·</span>
+    <span class="strip-text">Non-Vegetarian</span>
+    <span class="strip-text">·</span>
+    <span class="strip-text">Dine-In · Takeaway · Delivery</span>
+    <span class="strip-text">·</span>
+    <span class="strip-text">Mac &amp; Cheese · Nachos · Mojito · Brownie</span>
+    <span class="strip-text">·</span>
+    <span class="strip-text">Live Music Sat & Sun</span>
+    <span class="strip-text">·</span>
+    <span class="strip-text">Non-Vegetarian</span>
+    <span class="strip-text">·</span>
+    <span class="strip-text">Dine-In · Takeaway · Delivery</span>
+    <span class="strip-text">·</span>
+    <span class="strip-text">Mac &amp; Cheese · Nachos · Mojito · Brownie</span>
+    <span class="strip-text">·</span>
+  </div>
+</div>
+
+<!-- ─── ABOUT ─── -->
+<section class="info-section">
+  <div class="info-left">
+    <p class="section-eyebrow">About Us</p>
+    <h2 class="section-title">A Lounge That<br>Feels <em>Alive</em></h2>
+    <p class="section-body">
+      Kream N Krunch is Chhatrapati Sambhajinagar's favourite lounge destination — where great food meets a vibrant ambience. From crunchy nachos and sizzling brownies to an extensive drinks menu, every visit is an experience. We're not just a restaurant; we're your Saturday night.
+    </p>
+  </div>
+  <div class="info-cards">
+    <div class="info-card">
+      <div class="info-card-icon">🍽️</div>
+      <div class="info-card-label">Cuisine</div>
+      <div class="info-card-value">Non-Veg · Café · Lounge</div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-icon">💸</div>
+      <div class="info-card-label">Budget</div>
+      <div class="info-card-value">₹200 – ₹1,000</div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-icon">⏰</div>
+      <div class="info-card-label">Hours</div>
+      <div class="info-card-value">Open till 11 PM Daily</div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-icon">🚗</div>
+      <div class="info-card-label">Services</div>
+      <div class="info-card-value">Dine-In · Takeaway · Delivery</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── HIGHLIGHTS ─── -->
+<section class="highlights">
+  <div class="highlight-card">
+    <div class="highlight-num">4.0</div>
+    <div class="highlight-label">Google Rating</div>
+  </div>
+  <div class="highlight-card">
+    <div class="highlight-num">1834</div>
+    <div class="highlight-label">Happy Reviews</div>
+  </div>
+  <div class="highlight-card">
+    <div class="highlight-num">11PM</div>
+    <div class="highlight-label">Last Orders</div>
+  </div>
+</section>
+
+<!-- ─── MENU ─── -->
+<section class="menu-section" id="menu">
+  <div class="menu-header">
+    <p class="section-eyebrow" style="color:var(--gold)">Our Offerings</p>
+    <h2 class="menu-title">The <span>Menu</span></h2>
+  </div>
+
+  <div class="menu-tabs">
+    <button class="tab-btn active" onclick="filterMenu('popular')">Popular</button>
+    <button class="tab-btn" onclick="filterMenu('cafe')">Café</button>
+    <button class="tab-btn" onclick="filterMenu('mains')">Mains</button>
+    <button class="tab-btn" onclick="filterMenu('drinks')">Drinks</button>
+    <button class="tab-btn" onclick="filterMenu('desserts')">Desserts</button>
+  </div>
+
+  <div class="menu-grid">
+    <!-- Popular -->
+    <div class="menu-item active" data-cat="popular mains">
+      <div class="item-top">
+        <div class="item-name">Crunchy Nachos</div>
+        <div class="item-price">₹199</div>
+      </div>
+      <div class="item-desc">Crispy corn tortilla chips loaded with cheese, jalapeños, salsa & sour cream.</div>
+      <span class="item-badge badge-popular">★ Most Loved</span>
+    </div>
+    <div class="menu-item active" data-cat="popular cafe">
+      <div class="item-top">
+        <div class="item-name">Mac and Cheese</div>
+        <div class="item-price">₹229</div>
+      </div>
+      <div class="item-desc">Creamy béchamel-loaded pasta with a golden gratin top, served bubbling hot.</div>
+      <span class="item-badge badge-veg">● Veg</span>
+    </div>
+    <div class="menu-item active" data-cat="popular mains">
+      <div class="item-top">
+        <div class="item-name">Chicken Sandwich</div>
+        <div class="item-price">₹249</div>
+      </div>
+      <div class="item-desc">Grilled chicken breast, house slaw, chipotle mayo on a brioche bun.</div>
+      <span class="item-badge badge-nonveg">● Non-Veg</span>
+    </div>
+    <div class="menu-item active" data-cat="popular drinks">
+      <div class="item-top">
+        <div class="item-name">Classic Mojito</div>
+        <div class="item-price">₹179</div>
+      </div>
+      <div class="item-desc">Fresh mint, lime juice, sugar syrup topped with sparkling water and ice.</div>
+      <span class="item-badge badge-veg">● Veg</span>
+    </div>
+    <div class="menu-item active" data-cat="popular desserts">
+      <div class="item-top">
+        <div class="item-name">Sizzling Brownie</div>
+        <div class="item-price">₹219</div>
+      </div>
+      <div class="item-desc">Warm chocolate fudge brownie on a sizzling plate, with vanilla ice cream.</div>
+      <span class="item-badge badge-popular">★ Crowd Favourite</span>
+    </div>
+    <div class="menu-item active" data-cat="popular cafe">
+      <div class="item-top">
+        <div class="item-name">White Sauce Pasta</div>
+        <div class="item-price">₹219</div>
+      </div>
+      <div class="item-desc">Penne tossed in a rich cream and cheese sauce with Italian herbs.</div>
+      <span class="item-badge badge-veg">● Veg</span>
+    </div>
+
+    <!-- Cafe only -->
+    <div class="menu-item" data-cat="cafe">
+      <div class="item-top">
+        <div class="item-name">Cold Coffee</div>
+        <div class="item-price">₹149</div>
+      </div>
+      <div class="item-desc">Blended espresso with milk, ice cream, and a hint of chocolate syrup.</div>
+      <span class="item-badge badge-veg">● Veg</span>
+    </div>
+    <div class="menu-item" data-cat="cafe">
+      <div class="item-top">
+        <div class="item-name">Club Sandwich</div>
+        <div class="item-price">₹229</div>
+      </div>
+      <div class="item-desc">Triple-decker toasted bread with veggies, cheese, and creamy spread.</div>
+      <span class="item-badge badge-veg">● Veg</span>
+    </div>
+
+    <!-- Mains only -->
+    <div class="menu-item" data-cat="mains">
+      <div class="item-top">
+        <div class="item-name">Chicken Wings</div>
+        <div class="item-price">₹349</div>
+      </div>
+      <div class="item-desc">Crispy tossed wings in smoky BBQ or buffalo hot sauce. Served with dip.</div>
+      <span class="item-badge badge-nonveg">● Non-Veg</span>
+    </div>
+    <div class="menu-item" data-cat="mains">
+      <div class="item-top">
+        <div class="item-name">Veg Sizzler</div>
+        <div class="item-price">₹289</div>
+      </div>
+      <div class="item-desc">Assorted veggies, cottage cheese, noodles on a sizzling iron plate.</div>
+      <span class="item-badge badge-veg">● Veg</span>
+    </div>
+
+    <!-- Drinks only -->
+    <div class="menu-item" data-cat="drinks">
+      <div class="item-top">
+        <div class="item-name">Virgin Piña Colada</div>
+        <div class="item-price">₹199</div>
+      </div>
+      <div class="item-desc">Coconut cream blended with fresh pineapple and crushed ice.</div>
+      <span class="item-badge badge-veg">● Veg</span>
+    </div>
+    <div class="menu-item" data-cat="drinks">
+      <div class="item-top">
+        <div class="item-name">Blue Lagoon</div>
+        <div class="item-price">₹189</div>
+      </div>
+      <div class="item-desc">Blue curacao syrup, lemonade, and a splash of soda over ice.</div>
+      <span class="item-badge badge-veg">● Veg</span>
+    </div>
+
+    <!-- Desserts only -->
+    <div class="menu-item" data-cat="desserts">
+      <div class="item-top">
+        <div class="item-name">Waffle with Ice Cream</div>
+        <div class="item-price">₹259</div>
+      </div>
+      <div class="item-desc">Crisp Belgian waffle topped with two scoops and chocolate drizzle.</div>
+      <span class="item-badge badge-veg">● Veg</span>
+    </div>
+    <div class="menu-item" data-cat="desserts">
+      <div class="item-top">
+        <div class="item-name">Nutella Pancakes</div>
+        <div class="item-price">₹229</div>
+      </div>
+      <div class="item-desc">Fluffy stack of three with Nutella, fresh banana slices, and honey.</div>
+      <span class="item-badge badge-veg">● Veg</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─── LIVE MUSIC ─── -->
+<section class="music-section">
+  <div class="music-left">
+    <p class="music-eyebrow">Every Week</p>
+    <h2 class="music-title">Live <span>Music</span><br>Nights</h2>
+    <p class="music-detail">Feel the energy every Saturday & Sunday evening as our live performers set the vibe. Great food, great drinks, and great music — the perfect weekend plan.</p>
+  </div>
+  <div class="music-badge">
+    <div class="music-days">SAT & SUN</div>
+    <div class="music-time">Starting 8:00 PM</div>
+  </div>
+</section>
+
+<!-- ─── REVIEWS ─── -->
+<section class="reviews-section" id="reviews">
+  <div class="reviews-header">
+    <p class="section-eyebrow" style="color:var(--gold)">What People Say</p>
+    <h2 class="menu-title" style="font-size:clamp(36px,4vw,58px)">Guest <span style="font-style:italic;color:var(--gold)">Reviews</span></h2>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">Typical lounge done right. Food is tasty, rates are very reasonable for a lounge place. Alcohol options are well covered.</p>
+      <div class="review-author"><strong>Nitin Choudhari</strong>Local Guide · 5 months ago</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">Highly recommend this place. Excellent food, great service, wonderful atmosphere and warm staff. Live music on weekends is a huge plus!</p>
+      <div class="review-author"><strong>Benjamin</strong>Local Guide · 8 months ago</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★☆</div>
+      <p class="review-text">Nice ambience, good food, and space for parking a few cars. Service is commendable. Perfect spot for a casual evening out.</p>
+      <div class="review-author"><strong>Google Review</strong>Verified Customer</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">If you enjoy a good drink with your meal, this is the place to be. Great drinks, nice vibes, solid food. Will come back!</p>
+      <div class="review-author"><strong>Google Review</strong>Verified Customer</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★☆</div>
+      <p class="review-text">Nachos were super crunchy and the mocktails were amazing. Loved the live music — it makes the whole experience so much better.</p>
+      <div class="review-author"><strong>Regular Visitor</strong>Verified Customer</div>
+    </div>
+    <div class="review-card" style="display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;background:#0E0A04;">
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:64px;color:var(--gold);line-height:1;">1,834</div>
+      <div style="font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--text-muted);">Total Reviews</div>
+      <a href="https://maps.google.com" target="_blank" style="color:var(--gold);font-size:12px;letter-spacing:1px;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:2px;">Read on Google →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── VISIT ─── -->
+<section class="visit-section" id="visit">
+  <div>
+    <h2 class="visit-title">Come Find<br><em>Us</em></h2>
+    <div class="contact-item">
+      <span class="contact-icon">📍</span>
+      <div>
+        <div class="contact-label">Address</div>
+        <div class="contact-value">Plot No. 77/2, Akashwani Road, Opp. S.F.S. School,<br>Mahesh Nagar, Mondha,<br>Chhatrapati Sambhajinagar, MH 431002</div>
+      </div>
+    </div>
+    <div class="contact-item">
+      <span class="contact-icon">📞</span>
+      <div>
+        <div class="contact-label">Phone</div>
+        <div class="contact-value"><a href="tel:+919130267073" style="color:var(--dark);text-decoration:none;">+91 91302 67073</a></div>
+      </div>
+    </div>
+    <div class="contact-item">
+      <span class="contact-icon">⏰</span>
+      <div>
+        <div class="contact-label">Hours</div>
+        <div class="contact-value">Open Daily · Closes 11:00 PM</div>
+      </div>
+    </div>
+    <div class="contact-item">
+      <span class="contact-icon">🎵</span>
+      <div>
+        <div class="contact-label">Live Music</div>
+        <div class="contact-value">Saturday & Sunday · From 8:00 PM</div>
+      </div>
+    </div>
+    <div class="contact-item">
+      <span class="contact-icon">🛵</span>
+      <div>
+        <div class="contact-label">Order Online</div>
+        <div class="contact-value"><a href="https://swiggy.com" target="_blank" style="color:var(--rust);text-decoration:none;font-weight:500;">Available on Swiggy →</a></div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="map-placeholder">
+      <!-- Decorative SVG map background -->
+      <svg viewBox="0 0 600 320" xmlns="http://www.w3.org/2000/svg">
+        <!-- Grid lines -->
+        <line x1="0" y1="80" x2="600" y2="80" stroke="#C9923A" stroke-opacity="0.15" stroke-width="1"/>
+        <line x1="0" y1="160" x2="600" y2="160" stroke="#C9923A" stroke-opacity="0.15" stroke-width="1"/>
+        <line x1="0" y1="240" x2="600" y2="240" stroke="#C9923A" stroke-opacity="0.15" stroke-width="1"/>
+        <line x1="100" y1="0" x2="100" y2="320" stroke="#C9923A" stroke-opacity="0.15" stroke-width="1"/>
+        <line x1="200" y1="0" x2="200" y2="320" stroke="#C9923A" stroke-opacity="0.15" stroke-width="1"/>
+        <line x1="300" y1="0" x2="300" y2="320" stroke="#C9923A" stroke-opacity="0.15" stroke-width="1"/>
+        <line x1="400" y1="0" x2="400" y2="320" stroke="#C9923A" stroke-opacity="0.15" stroke-width="1"/>
+        <line x1="500" y1="0" x2="500" y2="320" stroke="#C9923A" stroke-opacity="0.15" stroke-width="1"/>
+        <!-- Roads -->
+        <rect x="240" y="0" width="30" height="320" fill="#C9923A" opacity="0.12"/>
+        <rect x="0" y="140" width="600" height="24" fill="#C9923A" opacity="0.12"/>
+        <!-- Pin -->
+        <circle cx="255" cy="152" r="18" fill="#1A1208" opacity="0.9"/>
+        <circle cx="255" cy="148" r="7" fill="#C9923A"/>
+        <polygon points="255,168 248,148 262,148" fill="#C9923A"/>
+      </svg>
+      <div class="map-pin-label">📍 Kream N Krunch · Akashwani Rd</div>
+    </div>
+    <a href="https://maps.google.com/?q=Kream+N+Krunch+Chhatrapati+Sambhajinagar" target="_blank" class="btn-primary" style="display:block;text-align:center;margin-top:0;">Open in Google Maps →</a>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div>
+    <div class="footer-logo">Kream N Krunch</div>
+    <div style="font-size:11px;color:var(--text-muted);margin-top:4px;letter-spacing:1px;">क्रीम एन क्रंच · Chhatrapati Sambhajinagar</div>
+  </div>
+  <div class="footer-copy">© 2025 Kream N Krunch. All rights reserved.</div>
+  <div class="footer-links">
+    <a href="#menu">Menu</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#visit">Visit</a>
+    <a href="tel:+919130267073">Call</a>
+  </div>
+</footer>
+
+<script>
+  function filterMenu(cat) {
+    // Update tabs
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+    event.currentTarget.classList.add('active');
+
+    // Show/hide items
+    document.querySelectorAll('.menu-item').forEach(item => {
+      const cats = item.dataset.cat || '';
+      if (cats.includes(cat)) {
+        item.classList.add('active');
+      } else {
+        item.classList.remove('active');
+      }
+    });
+  }
+
+  // Simple scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.info-card, .review-card, .menu-item, .highlight-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
